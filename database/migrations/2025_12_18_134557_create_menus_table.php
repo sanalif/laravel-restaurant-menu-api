@@ -9,6 +9,7 @@ return new class extends Migration
     /**
      * Run the migrations.
      */
+
     public function up(): void
     {
         Schema::create('menus', function (Blueprint $table) {
@@ -16,10 +17,13 @@ return new class extends Migration
             $table->foreignId('restoran_id')
                 ->constrained('restorans')
                 ->onDelete('cascade');
+
             $table->string('nama');
             $table->integer('harga');
             $table->integer('jumlah');
+            
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 

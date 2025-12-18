@@ -23,9 +23,9 @@ class MenuController extends Controller
     {
         $request->validate([
             'restoran_id' => 'required|exists:restorans,id',
-            'nama' => 'required|min:3',
+            'nama' => 'required|string|min:3',
             'harga' => 'required|integer|min:1000',
-            'jumlah' => 'required|integer|min:1'
+            'jumlah' => 'required|integer|min:1',
         ]);
 
         $menu = Menu::create($request->all());
@@ -66,6 +66,12 @@ class MenuController extends Controller
                 'message' => 'Menu tidak ditemukan'
             ], 404);
         }
+
+        $request->validate([
+            'nama'   => 'sometimes|string|min:3|max:255',
+            'harga'  => 'sometimes|integer|min:1000',
+            'jumlah' => 'sometimes|integer|min:1'
+        ]);
 
         $menu->update($request->only(['nama', 'harga', 'jumlah']));
 
