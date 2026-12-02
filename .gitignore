@@ -22,3 +22,11 @@
 Homestead.json
 Homestead.yaml
 Thumbs.db
+
+# Generated files and local settings
+/vendor/
+/node_modules/
+/.env
+/.env.*
+!/.env.example
+npm-debug.log*
